@@ -1,0 +1,131 @@
+{
+ "apertura": 3.0,
+ "fin": 37.0,
+ "planos": [
+  {
+   "plano": "A",
+   "ini": 0.0,
+   "fin": 3.0
+  },
+  {
+   "plano": "C",
+   "ini": 3.0,
+   "fin": 6.552
+  },
+  {
+   "plano": "L",
+   "ini": 6.552,
+   "fin": 13.837
+  },
+  {
+   "plano": "P",
+   "ini": 13.837,
+   "fin": 22.847
+  },
+  {
+   "plano": "L",
+   "ini": 22.847,
+   "fin": 33.772
+  },
+  {
+   "plano": "C",
+   "ini": 33.772,
+   "fin": 37.0
+  }
+ ],
+ "escenas": [
+  {
+   "id": "temario",
+   "tipo": "lista",
+   "titulo": "En esta clase",
+   "ini": 6.552,
+   "items": [
+    {
+     "txt": "Qué es un proceso",
+     "t": 9.452
+    },
+    {
+     "txt": "Cómo se documenta",
+     "t": 11.007
+    },
+    {
+     "txt": "Por dónde empezar",
+     "t": 12.367
+    }
+   ],
+   "fin": 13.837
+  },
+  {
+   "id": "proceso",
+   "tipo": "pasos",
+   "titulo": "Un proceso: pasos que se repiten",
+   "ini": 13.837,
+   "items": [
+    {
+     "txt": "Llega un pedido",
+     "t": 19.617
+    },
+    {
+     "txt": "Se prepara",
+     "t": 20.967
+    },
+    {
+     "txt": "Se envía",
+     "t": 21.897
+    }
+   ],
+   "fin": 22.847
+  },
+  {
+   "id": "documentar",
+   "tipo": "lista",
+   "titulo": "Para documentarlo",
+   "ini": 22.847,
+   "items": [
+    {
+     "txt": "Quién lo hace",
+     "t": 24.437
+    },
+    {
+     "txt": "Con qué herramienta",
+     "t": 26.287
+    },
+    {
+     "txt": "Cuánto tarda",
+     "t": 27.147
+    }
+   ],
+   "fin": 28.277
+  },
+  {
+   "id": "empezar",
+   "tipo": "lista",
+   "titulo": "Por dónde empezar",
+   "ini": 28.277,
+   "items": [
+    {
+     "txt": "El proceso que más se repite",
+     "t": 31.257
+    }
+   ],
+   "fin": 37.0
+  }
+ ],
+ "secciones": [
+  {
+   "txt": "Qué es un proceso",
+   "ini": 13.837,
+   "fin": 22.847
+  },
+  {
+   "txt": "Cómo se documenta",
+   "ini": 22.847,
+   "fin": 28.277
+  },
+  {
+   "txt": "Por dónde empezar",
+   "ini": 28.277,
+   "fin": 37.0
+  }
+ ]
+}

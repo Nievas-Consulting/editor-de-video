@@ -1,0 +1,12 @@
+{
+ "1": {
+  "voz_original_lufs": -22.1,
+  "ganancia_voz_db": 8.1,
+  "voz_final_lufs": -14.0
+ },
+ "2": {
+  "voz_original_lufs": -22.1,
+  "ganancia_voz_db": 8.1,
+  "voz_final_lufs": -14.0
+ }
+}

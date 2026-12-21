@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Panel de prueba</title>
+<!-- Página de prueba de los scripts de scripts/pantalla/. Imita un panel de un negocio ficticio
+     ("Tu negocio") con lo que suele complicar una grabación: un menú con vistas, un contador que
+     se mueve solo con setInterval, una animación de CSS, una barra que crece con
+     requestAnimationFrame, un botón que abre un aviso y nombres de clientes inventados para
+     difuminar. Todo es local: no usa la red ni tipografías externas. -->
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; background: #f3f4f6; color: #1f2937; }
+  header { height: 64px; display: flex; align-items: center; gap: 28px; padding: 0 32px; background: #111827; color: #fff; }
+  header h1 { font-size: 22px; margin: 0 24px 0 0; }
+  nav button { background: none; border: 0; color: #cbd5e1; font-size: 18px; padding: 8px 12px; border-radius: 8px; cursor: pointer; }
+  nav button.activo { background: #374151; color: #fff; }
+  main { padding: 32px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .tarjeta { background: #fff; border-radius: 16px; padding: 24px; box-shadow: 0 2px 8px rgba(0,0,0,.06); }
+  .tarjeta h2 { margin: 0 0 12px; font-size: 18px; color: #6b7280; font-weight: 600; }
+  .cifra { font-size: 56px; font-weight: 800; }
+  .barra { height: 18px; background: #e5e7eb; border-radius: 9px; overflow: hidden; margin-top: 16px; }
+  .barra div { height: 100%; width: 0; background: #2563eb; }
+  .pulso { width: 18px; height: 18px; border-radius: 50%; background: #16a34a; display: inline-block; animation: pulso 1.2s ease-in-out infinite; margin-right: 8px; vertical-align: middle; }
+  @keyframes pulso { 0%, 100% { transform: scale(1); opacity: 1 } 50% { transform: scale(1.6); opacity: .4 } }
+  table { width: 100%; border-collapse: collapse; font-size: 18px; }
+  td { padding: 10px 6px; border-bottom: 1px solid #eef0f3; }
+  .ancha { grid-column: span 2; }
+  .vista { display: none; }
+  .vista.activa { display: contents; }
+  #aviso { position: fixed; right: 32px; bottom: 32px; background: #2563eb; color: #fff; padding: 18px 24px; border-radius: 12px; font-size: 20px; display: none; }
+  #aviso.visible { display: block; animation: entra .4s ease-out; }
+  @keyframes entra { from { transform: translateY(40px); opacity: 0 } to { transform: none; opacity: 1 } }
+  #accion { font-size: 18px; padding: 12px 20px; border-radius: 10px; border: 0; background: #2563eb; color: #fff; cursor: pointer; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Tu negocio</h1>
+  <nav>
+    <button data-vista="inicio" class="activo">Inicio</button>
+    <button data-vista="pedidos">Pedidos</button>
+    <button data-vista="clientes">Clientes</button>
+  </nav>
+</header>
+<main>
+  <section class="vista activa" id="inicio">
+    <div class="tarjeta"><h2><span class="pulso"></span>Pedidos de hoy</h2><div class="cifra" id="pedidos">0</div></div>
+    <div class="tarjeta"><h2>Respondidos a tiempo</h2><div class="cifra" id="porcentaje">0%</div><div class="barra"><div id="relleno"></div></div></div>
+    <div class="tarjeta"><h2>Acción</h2><button id="accion">Enviar resumen</button></div>
+    <div class="tarjeta ancha">
+      <h2>Últimos clientes</h2>
+      <table>
+        <tr><td>Ana Ejemplo</td><td>Panadería Modelo</td><td>USD 120</td></tr>
+        <tr><td>Bruno Muestra</td><td>Taller Prueba</td><td>USD 85</td></tr>
+        <tr><td>Carla Ficticia</td><td>Estudio Demo</td><td>USD 240</td></tr>
+      </table>
+    </div>
+    <div class="tarjeta"><h2>Hora del panel</h2><div class="cifra" id="hora">00:00</div></div>
+  </section>
+  <section class="vista" id="pedidos">
+    <div class="tarjeta ancha"><h2>Pedidos</h2><table>
+      <tr><td>#1001</td><td>Ana Ejemplo</td><td>En preparación</td></tr>
+      <tr><td>#1002</td><td>Bruno Muestra</td><td>Enviado</td></tr>
+    </table></div>
+  </section>
+  <section class="vista" id="clientes">
+    <div class="tarjeta ancha"><h2>Clientes</h2><p>Ana Ejemplo, Bruno Muestra y Carla Ficticia.</p></div>
+  </section>
+</main>
+<div id="aviso">Resumen enviado</div>
+<script>
+  for (const b of document.querySelectorAll('nav button')) {
+    b.addEventListener('click', () => {
+      document.querySelectorAll('nav button').forEach((x) => x.classList.toggle('activo', x === b));
+      document.querySelectorAll('.vista').forEach((v) => v.classList.toggle('activa', v.id === b.dataset.vista));
+    });
+  }
+  document.getElementById('accion').addEventListener('click', () => {
+    const a = document.getElementById('aviso');
+    a.classList.add('visible');
+    setTimeout(() => a.classList.remove('visible'), 2500);
+  });
+  // contador que se mueve solo: con el reloj falso de grabar_web.mjs avanza igual en cada grabación
+  let n = 0;
+  setInterval(() => { n += 1; document.getElementById('pedidos').textContent = n; }, 400);
+  // barra que crece con requestAnimationFrame y performance.now
+  const t0 = performance.now();
+  function paso() {
+    const p = Math.min(1, (performance.now() - t0) / 6000);
+    document.getElementById('relleno').style.width = (p * 92) + '%';
+    document.getElementById('porcentaje').textContent = Math.round(p * 92) + '%';
+    requestAnimationFrame(paso);
+  }
+  requestAnimationFrame(paso);
+  // reloj con Date
+  const inicio = Date.now();
+  setInterval(() => {
+    const s = Math.floor((Date.now() - inicio) / 1000);
+    document.getElementById('hora').textContent = String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+  }, 250);
+</script>
+</body>
+</html>

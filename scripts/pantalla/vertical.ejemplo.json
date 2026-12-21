@@ -1,0 +1,25 @@
+{
+ "_explicacion": "Molde de franjas 1080x1920. Regiones en px CSS de la página grabada: [x, y, ancho]; el alto sale del aspecto de la franja de pantalla. Planos: [segundo o frase, región]. Calibrado para scripts/pantalla/prueba/panel.html.",
+ "pagina": [1920, 1080],
+ "franjas": {"pantalla": [318, 626], "subtitulos": [944, 143], "camara": [1087, 638]},
+ "cam_recorte": [160, 0, 1600, 945],
+ "radio": 34,
+ "transicion": 0.6,
+ "deriva": 0.025,
+ "correcciones": {},
+ "regiones": {
+  "GENERAL": [0, 0, 1920],
+  "PEDIDOS": [20, 70, 640],
+  "TIEMPO": [650, 70, 640],
+  "CLIENTES": [20, 300, 1270],
+  "AVISO": [1300, 600, 620]
+ },
+ "planos": [
+  [0, "GENERAL"],
+  ["cuántos pedidos", "PEDIDOS"],
+  ["a tiempo", "TIEMPO"],
+  ["últimos clientes", "CLIENTES"],
+  ["el resumen", "AVISO"],
+  ["todo en un", "GENERAL"]
+ ]
+}

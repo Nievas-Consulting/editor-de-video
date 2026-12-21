@@ -1,0 +1,8 @@
+{
+  "name": "editor-video",
+  "private": true,
+  "description": "Dependencias de Node de las recetas de reel (recetas/): el navegador que graba el tablero y captura pantallas. Instalar con: npm install && npx playwright install chromium",
+  "devDependencies": {
+    "playwright": "1.61.1"
+  }
+}

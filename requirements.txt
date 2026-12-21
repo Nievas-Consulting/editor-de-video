@@ -1,0 +1,10 @@
+# Librerías de Python del editor. Se instalan con: pip install -r requirements.txt
+requests
+numpy
+Pillow
+scipy
+# Para transcribir en tu computadora, sin costo (TRANSCRIPCION=local en el .env):
+faster-whisper
+# Para scripts/vista_previa.py (capturas de la composición sin renderizar).
+# Después de instalarlo: python -m playwright install chromium
+playwright

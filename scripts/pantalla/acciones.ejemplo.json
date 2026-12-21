@@ -1,0 +1,6 @@
+[
+  {"cuadro": 30, "clic": "#accion"},
+  {"cuadro": 120, "clic": "Pedidos"},
+  {"cuadro": 150, "rueda": 300},
+  {"cuadro": 165, "clic": "Inicio"}
+]

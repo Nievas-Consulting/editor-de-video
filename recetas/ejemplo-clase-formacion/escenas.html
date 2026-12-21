@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Tablero de la clase</title>
+<!-- El tablero claro de la clase. render(t) deja la página en el estado exacto del segundo t
+     (del video final): la escena que corre y cada renglón o paso que ya se nombró. Se graba
+     cuadro por cuadro con grabar.cjs, al tamaño de la ventana del plano (1200x840 en L, 1920x1080
+     en P). Las escenas salen de linea.json. Tipografía: la libre del repo. -->
+<style>
+@font-face { font-family: Brico; src: url(../../composicion/assets/fonts/BricolageGrotesque.ttf); }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { overflow: hidden; background: #F5F4F0; font-family: Brico, sans-serif; color: #1a1a1a; }
+body { background-image: radial-gradient(rgba(26,26,26,.075) 1.3px, transparent 1.6px); background-size: 34px 34px; }
+#escena { position: absolute; inset: 0; padding: 7% 8%; }
+h1 { font-size: calc(var(--u) * 6.2); font-weight: 700; letter-spacing: -0.01em; margin-bottom: calc(var(--u) * 4); }
+h1::after { content: ""; display: block; width: calc(var(--u) * 10); height: calc(var(--u) * .7); background: #1a5f5f; margin-top: calc(var(--u) * 1.6); border-radius: 4px; }
+.item { font-size: calc(var(--u) * 4.4); margin: calc(var(--u) * 2.2) 0; display: flex; align-items: center; gap: calc(var(--u) * 2); }
+.item b { display: inline-flex; width: calc(var(--u) * 6); height: calc(var(--u) * 6); border-radius: 50%; background: #1a5f5f; color: #fff;
+  align-items: center; justify-content: center; font-size: calc(var(--u) * 3.2); flex: none; }
+.pasos { display: flex; align-items: center; gap: calc(var(--u) * 2); margin-top: calc(var(--u) * 8); }
+.paso { flex: 1; background: #fff; border: 3px solid #1a1a1a; border-radius: 18px; padding: calc(var(--u) * 3) calc(var(--u) * 2);
+  text-align: center; font-size: calc(var(--u) * 3.8); box-shadow: 0 6px 0 #1a1a1a; }
+.flecha { font-size: calc(var(--u) * 5); color: #1a5f5f; }
+</style>
+</head>
+<body>
+<div id="escena"></div>
+<script>
+let L = null
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v))
+const suave = (p) => { p = clamp(p, 0, 1); return p * p * (3 - 2 * p) }
+
+window.iniciar = async (linea, ancho, alto) => {
+  L = linea
+  document.documentElement.style.setProperty('--u', (Math.min(ancho, alto * 1.6) / 100) + 'px')
+  await document.fonts.load('40px Brico')
+  await document.fonts.ready
+  return L.escenas.length
+}
+
+let actual = null
+function armar(e) {
+  const raiz = document.getElementById('escena')
+  raiz.innerHTML = ''
+  const h = document.createElement('h1'); h.textContent = e.titulo; raiz.appendChild(h)
+  e._nodos = []
+  if (e.tipo === 'pasos') {
+    const fila = document.createElement('div'); fila.className = 'pasos'; raiz.appendChild(fila)
+    e.items.forEach((it, i) => {
+      if (i) { const f = document.createElement('div'); f.className = 'flecha'; f.textContent = '→'; fila.appendChild(f); e._nodos.push([f, it.t]) }
+      const p = document.createElement('div'); p.className = 'paso'; p.textContent = it.txt; fila.appendChild(p); e._nodos.push([p, it.t])
+    })
+  } else {
+    e.items.forEach((it, i) => {
+      const d = document.createElement('div'); d.className = 'item'
+      d.innerHTML = `<b>${i + 1}</b><span></span>`; d.querySelector('span').textContent = it.txt
+      raiz.appendChild(d); e._nodos.push([d, it.t])
+    })
+  }
+  actual = e
+}
+
+window.render = (t) => {
+  const e = L.escenas.find((x) => t >= x.ini && t < x.fin) || L.escenas[L.escenas.length - 1]
+  if (e !== actual) armar(e)
+  const raiz = document.getElementById('escena')
+  raiz.style.opacity = suave((t - e.ini) / 0.3)
+  for (const [n, t0] of e._nodos) {
+    const p = suave((t - t0 + 0.05) / 0.35)
+    n.style.opacity = p
+    n.style.transform = `translateY(${(1 - p) * 24}px)`
+  }
+}
+</script>
+</body>
+</html>

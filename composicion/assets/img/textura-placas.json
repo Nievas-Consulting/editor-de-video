@@ -1,0 +1,19 @@
+{
+  "luminancia_media": 53.62,
+  "desvio": 22.15,
+  "apta": true,
+  "problemas": [],
+  "modelo": "fal-ai/flux/schnell",
+  "prompt": "abstract textured surface, dark slate gray and charcoal, visible fine grain, brushed concrete and risograph noise texture, soft radial light gradient from the upper left, gentle vignette, cinematic, tactile, monochrome, no text, no letters, no numbers, no logos, no objects, no people, no faces",
+  "negative_prompt": "text, letters, watermark, logo, objects, people, faces, pure black, flat, empty, blown out, colorful, busy pattern",
+  "seed": 7,
+  "pedido": {
+    "ancho": 1080,
+    "alto": 1920
+  },
+  "devuelto": {
+    "ancho": 1072,
+    "alto": 1920
+  },
+  "uso": "fondo de las placas, atenuada por CSS: no debe competir con el texto"
+}

@@ -1,0 +1,107 @@
+{
+  "_comentario": [
+    "Hook del video de YouTube de tokens (crudo 0819). Horizontal 1920x1080.",
+    "Solo cortes + animaciones: sin subtitulos, sin musica y sin efectos.",
+    "Los tiempos NO se escriben: cada bloque cuelga de una linea del guion y",
+    "cada item entra con la palabra que lo nombra ('en'), buscada en la",
+    "transcripcion del video ya cortado.",
+    "La camara alterna: cara entera -> animacion a pantalla completa -> video",
+    "chico arriba -> video chico a un lado -> cara entera con la chapa del link."
+  ],
+  "encuadre": {
+    "origen": "docs/encuadre-0819.md",
+    "no_tapar": [["cara", 0.03, 0.66], ["manos", 0.88, 1.0]]
+  },
+  "musica": {
+    "_nota": "Sin cama: son 73s de voz continua y la musica solo tapa.",
+    "archivo": null
+  },
+  "bloques": [
+    {
+      "_nota": "0:03-0:07: 'no es por la cantidad de mensajes que estas mandando, es por todo lo que carga Claude en cada uno de esos mensajes'. La barra se vacia a pantalla completa: es el unico momento donde el grafico ES el plano y la cara no esta.",
+      "id": "medidor",
+      "linea": 1,
+      "palabras": [19, null],
+      "tecnica": "medidor",
+      "pantalla_completa": true,
+      "etiqueta": "Tokens disponibles",
+      "desde": 100,
+      "hasta": 0,
+      "pasos": 25,
+      "unidad": "%",
+      "pie": "En cada mensaje se vuelve a mandar todo"
+    },
+    {
+      "_nota": "0:07-0:12: 'hay gente que trabaja todo el dia sin problema y gente que a las 2 horas ya alcanza el limite'. El video sube y se achica; las dos tarjetas ocupan la franja de abajo. Cada una entra con su palabra.",
+      "id": "dos-personas",
+      "linea": 2,
+      "tecnica": "comparacion",
+      "video_en": "arriba",
+      "pregunta": "Mismo Claude, mismo plan",
+      "items": [
+        {
+          "animo": "contento",
+          "etiqueta": "Trabaja todo el día",
+          "dato": "No se queda afuera",
+          "nivel": 92,
+          "en": "trabaja"
+        },
+        {
+          "animo": "frustrado",
+          "etiqueta": "A las 2 horas",
+          "dato": "Límite de la sesión",
+          "nivel": 16,
+          "en": "horas"
+        }
+      ]
+    },
+    {
+      "_nota": "0:34-0:38: 'para manejar mi negocio, todo el contenido y los pedidos de mis clientes'. Video achicado arriba, tres chips abajo, uno por cosa que nombra.",
+      "id": "donde-lo-uso",
+      "linea": 7,
+      "palabras": [17, null],
+      "tecnica": "escena",
+      "modo": "chips",
+      "items": [
+        { "texto": "El negocio", "en": "negocio" },
+        { "texto": "El contenido", "en": "contenido" },
+        { "texto": "Los pedidos", "en": "pedidos" }
+      ]
+    },
+    {
+      "_nota": "0:39-0:48: las 3 cosas que anuncia. El video se corre a la derecha y la lista ocupa la mitad izquierda. Cada punto entra cuando lo dice.",
+      "id": "tres-puntos",
+      "linea": 8,
+      "palabras": [6, null],
+      "tecnica": "puntos",
+      "video_en": "derecha",
+      "titulo": "Lo que vas a ver",
+      "items": [
+        { "texto": "Por qué te quedas sin límite", "en": "quedas" },
+        { "texto": "Cómo está armado el sistema de memoria", "en": "memoria" },
+        { "texto": "Los ajustes concretos", "en": "ajustes" }
+      ]
+    },
+    {
+      "_nota": "0:48-0:54: 'esto aplica para cualquier modelo. Si utilizas Claude, Gemini, Codex'. El video cruza de la derecha a la izquierda sin volver a pantalla completa y las tres fichas entran con su nombre.",
+      "id": "modelos",
+      "linea": 9,
+      "tecnica": "modelos",
+      "video_en": "izquierda",
+      "titulo": "Funciona igual con",
+      "items": [
+        { "logo": "claude", "nombre": "Claude", "en": "Claude" },
+        { "logo": "gemini", "nombre": "Gemini", "en": "Gemini" },
+        { "logo": "chatgpt", "nombre": "Codex", "en": "Codex" }
+      ]
+    },
+    {
+      "_nota": "1:00-1:04: 'en la descripcion tienes un link para escribirme'. Aquí la cara NO se toca: el video queda a pantalla completa y solo aparece la chapa abajo a la izquierda, en la columna libre del encuadre.",
+      "id": "link",
+      "linea": 10,
+      "palabras": [26, 40],
+      "tecnica": "flecha",
+      "texto": "Link en la descripción"
+    }
+  ]
+}

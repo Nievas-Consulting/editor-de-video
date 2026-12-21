@@ -1,0 +1,86 @@
+# Secretos: NUNCA commitear
+.env
+.env.*
+!.env.example
+
+# Media pesada
+input/*
+!input/LEEME.md
+referencias/*
+!referencias/LEEME.md
+work/
+output/*
+!output/publicados/
+!output/publicados/**
+output/publicados/**/*.mp4
+output/publicados/**/*.mov
+output/publicados/**/*.wav
+output/publicados/**/*.mp3
+output/publicados/**/*.MP4
+output/publicados/**/*.MOV
+*.mp4
+*.mov
+*.wav
+*.mp3
+*.MP4
+*.MOV
+
+# ...pero los efectos SÍ se versionan: son assets del proyecto (163 KB en
+# total), no media pesada. Sin ellos un clone limpio renderiza mudo y ningún
+# control lo detecta, porque la voz alcanza para que el audio no sea silencio.
+!composicion/assets/sfx/*.mp3
+
+# La cama de música, igual: es un asset del proyecto. Lo que NO se versiona es
+# la cama PREPARADA (`_cama.mp3`): la recorta y le hornea los fundidos el build
+# en cada corrida, así que es un derivado, no una fuente.
+composicion/assets/music/_cama.mp3
+
+# Capturas de verificación (se regeneran con `hyperframes snapshot`)
+composicion/snapshots/
+
+# Dependencias
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Sistema
+.DS_Store
+Thumbs.db
+
+# ---- recetas/: se versionan las FUENTES de cada pieza (scripts, transcripciones, logos).
+# Todo lo que la receta genera al correr queda afuera: se regenera, pesa, y algunas cosas
+# llevan datos de terceros (las capturas del panel y las listas de nombres a difuminar).
+recetas/**/cuadros/
+recetas/**/fotos/
+recetas/**/_medir/
+# los perfiles de Chrome que abre cada grabador del panel
+recetas/**/perfil_*/
+recetas/**/_v1/
+recetas/**/vistas/
+recetas/**/dash/
+recetas/**/os/
+recetas/**/*.png
+# ...menos los logos oficiales en PNG, que si viajan
+!recetas/**/logos/*.png
+recetas/**/*.jpg
+recetas/**/*.ass
+recetas/**/*.log
+recetas/**/spec*_*.json
+recetas/**/tramos.json
+recetas/**/corte_cta.json
+recetas/**/_se_reemplaza.json
+recetas/**/_lista_*.txt
+recetas/**/verif*_words_*.json
+recetas/**/verificacion*.json
+recetas/**/repo_zonas.json
+# las tipografias se bajan con el fuentes.sh de cada receta (Switzer no permite redistribuir)
+recetas/**/fonts/
+recetas/**/.filtro-*.txt
+recetas/**/_lista.txt
+recetas/**/verif_words.json
+recetas/**/readme_zonas.json
+recetas/**/dashboard_real.json
+recetas/**/nombres_panel.json
+recetas/**/difuminar.json

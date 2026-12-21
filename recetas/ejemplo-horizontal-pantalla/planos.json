@@ -1,0 +1,21 @@
+{
+ "_explicacion": "Cada plano es [frase, modo, región]. La frase se busca en words.json hacia adelante; el plano arranca en su primera palabra. Modos: 'cara' (la cámara a pantalla completa) y 'partida' (la cámara a la izquierda y la pantalla a la derecha). La región es el encuadre de la pantalla en modo partida: [x, y, ancho] en px de la página grabada (1920x1080); el alto sale del aspecto de la ventana.",
+ "ventana": {"camara": [48, 120, 592, 840], "pantalla": [672, 120, 1200, 840], "radio": 18, "fondo": "#E6E3DC"},
+ "cam_recorte_partida": [664, 0, 761, 1080],
+ "regiones": {
+  "GENERAL": [0, 0, 1540],
+  "PEDIDOS": [10, 60, 700],
+  "TIEMPO": [628, 60, 664],
+  "CLIENTES": [16, 280, 900],
+  "AVISO": [1250, 640, 670]
+ },
+ "planos": [
+  ["hoy te muestro", "cara", null],
+  ["arriba", "partida", "GENERAL"],
+  ["los pedidos de hoy", "partida", "PEDIDOS"],
+  ["al lado", "partida", "TIEMPO"],
+  ["abajo", "partida", "CLIENTES"],
+  ["y con un clic", "partida", "AVISO"],
+  ["asi de simple", "cara", null]
+ ]
+}

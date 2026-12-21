@@ -1,0 +1,397 @@
+[
+ {
+  "text": "Todo",
+  "start": 0.25,
+  "end": 0.53
+ },
+ {
+  "text": "empieza",
+  "start": 0.58,
+  "end": 0.995
+ },
+ {
+  "text": "en",
+  "start": 1.045,
+  "end": 1.235
+ },
+ {
+  "text": "tus",
+  "start": 1.285,
+  "end": 1.52
+ },
+ {
+  "text": "canales,",
+  "start": 1.57,
+  "end": 2.03
+ },
+ {
+  "text": "el",
+  "start": 2.33,
+  "end": 2.52
+ },
+ {
+  "text": "teléfono",
+  "start": 2.57,
+  "end": 3.03
+ },
+ {
+  "text": "y",
+  "start": 3.08,
+  "end": 3.225
+ },
+ {
+  "text": "los",
+  "start": 3.275,
+  "end": 3.51
+ },
+ {
+  "text": "mensajes.",
+  "start": 3.56,
+  "end": 4.065
+ },
+ {
+  "text": "El",
+  "start": 4.365,
+  "end": 4.555
+ },
+ {
+  "text": "primer",
+  "start": 4.605,
+  "end": 4.975
+ },
+ {
+  "text": "equipo",
+  "start": 5.025,
+  "end": 5.395
+ },
+ {
+  "text": "responde",
+  "start": 5.445,
+  "end": 5.905
+ },
+ {
+  "text": "cada",
+  "start": 5.955,
+  "end": 6.235
+ },
+ {
+  "text": "consulta",
+  "start": 6.285,
+  "end": 6.745
+ },
+ {
+  "text": "al",
+  "start": 6.795,
+  "end": 6.985
+ },
+ {
+  "text": "momento.",
+  "start": 7.035,
+  "end": 7.495
+ },
+ {
+  "text": "Por",
+  "start": 7.795,
+  "end": 8.03
+ },
+ {
+  "text": "ejemplo,",
+  "start": 8.08,
+  "end": 8.54
+ },
+ {
+  "text": "alguien",
+  "start": 8.84,
+  "end": 9.255
+ },
+ {
+  "text": "pregunta",
+  "start": 9.305,
+  "end": 9.765
+ },
+ {
+  "text": "si",
+  "start": 9.815,
+  "end": 10.005
+ },
+ {
+  "text": "tienen",
+  "start": 10.055,
+  "end": 10.425
+ },
+ {
+  "text": "stock",
+  "start": 10.475,
+  "end": 10.8
+ },
+ {
+  "text": "y",
+  "start": 10.85,
+  "end": 10.995
+ },
+ {
+  "text": "recibe",
+  "start": 11.045,
+  "end": 11.415
+ },
+ {
+  "text": "la",
+  "start": 11.465,
+  "end": 11.655
+ },
+ {
+  "text": "respuesta",
+  "start": 11.705,
+  "end": 12.21
+ },
+ {
+  "text": "en",
+  "start": 12.26,
+  "end": 12.45
+ },
+ {
+  "text": "segundos.",
+  "start": 12.5,
+  "end": 13.005
+ },
+ {
+  "text": "El",
+  "start": 13.305,
+  "end": 13.495
+ },
+ {
+  "text": "segundo",
+  "start": 13.545,
+  "end": 13.96
+ },
+ {
+  "text": "equipo",
+  "start": 14.01,
+  "end": 14.38
+ },
+ {
+  "text": "hace",
+  "start": 14.43,
+  "end": 14.71
+ },
+ {
+  "text": "el",
+  "start": 14.76,
+  "end": 14.95
+ },
+ {
+  "text": "seguimiento",
+  "start": 15.0,
+  "end": 15.595
+ },
+ {
+  "text": "de",
+  "start": 15.645,
+  "end": 15.835
+ },
+ {
+  "text": "los",
+  "start": 15.885,
+  "end": 16.12
+ },
+ {
+  "text": "que",
+  "start": 16.17,
+  "end": 16.405
+ },
+ {
+  "text": "no",
+  "start": 16.455,
+  "end": 16.645
+ },
+ {
+  "text": "compraron.",
+  "start": 16.695,
+  "end": 17.245
+ },
+ {
+  "text": "El",
+  "start": 17.545,
+  "end": 17.735
+ },
+ {
+  "text": "que",
+  "start": 17.785,
+  "end": 18.02
+ },
+ {
+  "text": "dijo",
+  "start": 18.07,
+  "end": 18.35
+ },
+ {
+  "text": "lo",
+  "start": 18.4,
+  "end": 18.59
+ },
+ {
+  "text": "pienso",
+  "start": 18.64,
+  "end": 19.01
+ },
+ {
+  "text": "no",
+  "start": 19.06,
+  "end": 19.25
+ },
+ {
+  "text": "se",
+  "start": 19.3,
+  "end": 19.49
+ },
+ {
+  "text": "enfría:",
+  "start": 19.54,
+  "end": 19.955
+ },
+ {
+  "text": "vuelve",
+  "start": 20.255,
+  "end": 20.625
+ },
+ {
+  "text": "como",
+  "start": 20.675,
+  "end": 20.955
+ },
+ {
+  "text": "cliente.",
+  "start": 21.005,
+  "end": 21.465
+ },
+ {
+  "text": "Arriba,",
+  "start": 21.765,
+  "end": 22.18
+ },
+ {
+  "text": "un",
+  "start": 22.48,
+  "end": 22.67
+ },
+ {
+  "text": "supervisor",
+  "start": 22.72,
+  "end": 23.27
+ },
+ {
+  "text": "te",
+  "start": 23.32,
+  "end": 23.51
+ },
+ {
+  "text": "avisa",
+  "start": 23.56,
+  "end": 23.885
+ },
+ {
+  "text": "solo",
+  "start": 23.935,
+  "end": 24.215
+ },
+ {
+  "text": "lo",
+  "start": 24.265,
+  "end": 24.455
+ },
+ {
+  "text": "que",
+  "start": 24.505,
+  "end": 24.74
+ },
+ {
+  "text": "necesita",
+  "start": 24.79,
+  "end": 25.25
+ },
+ {
+  "text": "de",
+  "start": 25.3,
+  "end": 25.49
+ },
+ {
+  "text": "ti.",
+  "start": 25.54,
+  "end": 25.775
+ },
+ {
+  "text": "Y",
+  "start": 26.075,
+  "end": 26.22
+ },
+ {
+  "text": "abajo,",
+  "start": 26.27,
+  "end": 26.64
+ },
+ {
+  "text": "una",
+  "start": 26.94,
+  "end": 27.175
+ },
+ {
+  "text": "sola",
+  "start": 27.225,
+  "end": 27.505
+ },
+ {
+  "text": "memoria",
+  "start": 27.555,
+  "end": 27.97
+ },
+ {
+  "text": "que",
+  "start": 28.02,
+  "end": 28.255
+ },
+ {
+  "text": "comparten",
+  "start": 28.305,
+  "end": 28.81
+ },
+ {
+  "text": "todos.",
+  "start": 28.86,
+  "end": 29.23
+ },
+ {
+  "text": "Si",
+  "start": 29.53,
+  "end": 29.72
+ },
+ {
+  "text": "quieres",
+  "start": 29.77,
+  "end": 30.185
+ },
+ {
+  "text": "el",
+  "start": 30.235,
+  "end": 30.425
+ },
+ {
+  "text": "esquema",
+  "start": 30.475,
+  "end": 30.89
+ },
+ {
+  "text": "completo,",
+  "start": 30.94,
+  "end": 31.445
+ },
+ {
+  "text": "comenta",
+  "start": 31.745,
+  "end": 32.16
+ },
+ {
+  "text": "PIZARRA.",
+  "start": 32.21,
+  "end": 32.67
+ }
+]

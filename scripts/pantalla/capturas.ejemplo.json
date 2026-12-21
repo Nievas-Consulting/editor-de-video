@@ -1,0 +1,4 @@
+[
+ {"nombre": "panel_resumen", "url": "prueba/panel.html", "espera": 1500, "selector": "main"},
+ {"nombre": "panel_cabecera", "url": "prueba/panel.html", "espera": 1500, "selector": "header", "ocultar": ["#aviso"]}
+]

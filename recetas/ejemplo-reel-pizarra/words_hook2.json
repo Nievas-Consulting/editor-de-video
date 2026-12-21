@@ -1,0 +1,47 @@
+[
+ {
+  "text": "Si",
+  "start": 0.25,
+  "end": 0.44
+ },
+ {
+  "text": "respondes",
+  "start": 0.49,
+  "end": 0.995
+ },
+ {
+  "text": "tarde,",
+  "start": 1.045,
+  "end": 1.415
+ },
+ {
+  "text": "el",
+  "start": 1.715,
+  "end": 1.905
+ },
+ {
+  "text": "cliente",
+  "start": 1.955,
+  "end": 2.37
+ },
+ {
+  "text": "le",
+  "start": 2.42,
+  "end": 2.61
+ },
+ {
+  "text": "compra",
+  "start": 2.66,
+  "end": 3.03
+ },
+ {
+  "text": "a",
+  "start": 3.08,
+  "end": 3.225
+ },
+ {
+  "text": "otro.",
+  "start": 3.275,
+  "end": 3.6
+ }
+]

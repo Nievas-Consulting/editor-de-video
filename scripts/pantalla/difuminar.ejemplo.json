@@ -1,0 +1,16 @@
+{
+ "_explicacion": "Copia este archivo como difuminar.json (no se versiona) y completa lo tuyo. Las rutas de 'extraer' son relativas a este archivo. Todos los datos de este ejemplo son inventados.",
+ "textos": ["USD 120", "USD 85", "USD 240", "#1001"],
+ "nombres": ["Ana Ejemplo", "Bruno Muestra"],
+ "extraer": [
+  {"archivo": "prueba/panel.html", "patron": "<td>([A-Z][a-z]+ [A-Z][a-z]+)</td><td>(?:Pan|Tal|Est)", "son_nombres": true},
+  {"archivo": "prueba/panel.html", "patron": "<td>((?:Panadería|Taller|Estudio) [A-Z][a-z]+)</td>"}
+ ],
+ "partes_de_nombres": true,
+ "genericas": ["Estudio", "Taller"],
+ "selectores": ["#hora"],
+ "zonas": [
+  {"x": 20, "y": 230, "w": 600, "h": 120, "desde": 0, "hasta": 4, "fuerza": 18},
+  {"x": 1300, "y": 120, "w": 500, "h": 140, "desde": 2.5, "hasta": 6}
+ ]
+}

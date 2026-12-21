@@ -1,0 +1,4 @@
+{
+ "_explicacion": "Copia este archivo como difuminar.json (no se versiona) con los nombres y montos reales de tu página. grabar.py usa difuminar.json si existe y, si no, este ejemplo. Formato completo en scripts/pantalla/difuminar.ejemplo.json.",
+ "textos": ["Ana Ejemplo", "Bruno Muestra", "Carla Ficticia", "Panadería Modelo", "Taller Prueba", "Estudio Demo", "USD 120", "USD 85", "USD 240"]
+}

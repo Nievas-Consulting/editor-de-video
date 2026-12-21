@@ -1,0 +1,13 @@
+{
+  "clip": "prueba-panel",
+  "url": "scripts/pantalla/prueba/panel.html",
+  "perfil": false,
+  "duracion": 6,
+  "blur_css": [".tarjeta.ancha td:first-child"],
+  "pasos": [
+    {"accion": "espera", "s": 1.5},
+    {"accion": "cajas", "cajas": {"pedidos": "#pedidos", "accion": "#accion"}},
+    {"accion": "hover", "sel": "#accion"},
+    {"accion": "espera", "s": 1.5}
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "nombre": "editor-de-video",
+  "titulo": "Editor de video con inteligencia artificial",
+  "tipo": "proyecto",
+  "area": "marketing",
+  "modulo": "marketing",
+  "clase": 3,
+  "version": "2026-12-18",
+  "necesita": [
+    "python",
+    "node",
+    "ffmpeg"
+  ],
+  "sin_revisar_texto": [
+    ".agents/skills/hyperframes",
+    ".agents/skills/hyperframes-animation",
+    ".agents/skills/hyperframes-cli",
+    ".agents/skills/hyperframes-core",
+    ".agents/skills/hyperframes-creative",
+    ".agents/skills/hyperframes-keyframes",
+    ".agents/skills/media-use",
+    ".claude/skills/hyperframes",
+    ".claude/skills/hyperframes-animation",
+    ".claude/skills/hyperframes-cli",
+    ".claude/skills/hyperframes-core",
+    ".claude/skills/hyperframes-creative",
+    ".claude/skills/hyperframes-keyframes",
+    ".claude/skills/media-use",
+    "composicion/AGENTS.md",
+    "composicion/CLAUDE.md"
+  ],
+  "excluir": [
+    "_archivo"
+  ]
+}

@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<!-- El pizarrón de la receta: un tablero blanco dibujado a mano con rough.js. Tipos de elemento:
+
+       - `boceto`: la caja de un equipo trazada a mano que se dibuja de a poco, con el número y el
+         nombre en letra de marcador y una raya de color abajo. Con `barra` es una franja ancha
+         (el supervisor, la memoria).
+       - `dibujo`: un garabato a mano (teléfono, agenda, guion, burbuja, tilde, copo, CRM) que se
+         dibuja como un trazo.
+       - `postit`: el papelito amarillo, un poco torcido, con lo que dice el cliente.
+       - `chipb`: una etiqueta con borde a mano.
+       - `tile` / `tiled`: un cuadrito con un logo (`logo`, un archivo de logos/) o con un dibujo.
+       - `caja`, `text` (se escribe de izquierda a derecha) y `rough` (línea, elipse o camino; con
+         `punta` le agrega la punta de flecha al final del trazo).
+
+     La cámara declara el CONTENIDO que tiene que entrar (cw x ch) y el encuadre se calcula para la
+     ventana por la que se graba (1080 x alto del spec). render(t) deja la página en el estado exacto
+     del segundo t: por eso se puede grabar cuadro por cuadro y en paralelo.
+     Necesita conexión: Caveat e Inter salen de Google Fonts y rough.js de jsdelivr. -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800;900&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/roughjs@4.6.6/bundled/rough.js"></script>
+<style>
+  html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #0e0e10; }
+  #top { position: absolute; left: 0; top: 0; width: 1080px; height: 944px; background: #ffffff; }
+  #top svg { width: 100%; height: 100%; display: block; }
+  .lbl { font-family: Inter, sans-serif; }
+  .hand { font-family: Caveat, cursive; }
+</style>
+</head>
+<body>
+<div id="top"><svg id="svg" xmlns="http://www.w3.org/2000/svg"></svg></div>
+<script>
+const NS = 'http://www.w3.org/2000/svg';
+const svg = document.getElementById('svg');
+const rc = rough.svg(svg);
+let SPEC = null, ITEMS = [], ASPECT = 1080 / 944;
+
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const smooth = p => { p = clamp(p, 0, 1); return p * p * (3 - 2 * p); };
+const outBack = p => { p = clamp(p, 0, 1); const c = 1.55; return 1 + (c + 1) * Math.pow(p - 1, 3) + c * Math.pow(p - 1, 2); };
+function el(tag, attrs, parent) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  (parent || svg).appendChild(e); return e;
+}
+function txt(parent, x, y, s, attrs) {
+  const t = el('text', Object.assign({ x, y, 'text-anchor': 'middle', class: 'lbl' }, attrs), parent);
+  t.textContent = s; return t;
+}
+const opts = (it, extra = {}) => Object.assign({ stroke: it.color || '#1d1d1f', strokeWidth: it.width || 5,
+  roughness: it.rough ?? 1.2, bowing: 1.2, seed: it.seed || 7, disableMultiStroke: !!it.single }, extra);
+
+// los garabatos, en un cuadro de 100x100 centrado en 0,0
+const FORMAS = {
+  telefono: 'M -30 -40 Q -48 -18 -30 8 Q -8 36 24 42 L 38 28 L 20 12 L 8 22 Q -10 10 -16 -8 L -4 -20 L -18 -44 Z',
+  ring: 'M 26 -40 Q 40 -32 42 -16 M 34 -54 Q 56 -38 56 -12 M -50 -24 Q -54 -44 -38 -56',
+  guion: 'M -30 -42 L 18 -42 L 34 -26 L 34 44 L -30 44 Z M -18 -20 L 20 -20 M -18 -4 L 22 -4 M -18 12 L 20 12 M -18 28 L 8 28',
+  burbuja: 'M -44 -32 Q -44 -40 -36 -40 L 36 -40 Q 44 -40 44 -32 L 44 14 Q 44 22 36 22 L -6 22 L -26 40 L -22 22 L -36 22 Q -44 22 -44 14 Z',
+  agenda: 'M -40 -30 L 40 -30 L 40 42 L -40 42 Z M -40 -12 L 40 -12 M -22 -42 L -22 -22 M 22 -42 L 22 -22 '
+        + 'M -28 6 L -16 6 M -6 6 L 6 6 M 16 6 L 28 6 M -28 24 L -16 24 M -6 24 L 6 24',
+  tilde: 'M -30 2 L -8 24 L 34 -26',
+  copo: 'M 0 -40 L 0 40 M -35 -20 L 35 20 M -35 20 L 35 -20 M -8 -32 L 0 -24 L 8 -32 M -8 32 L 0 24 L 8 32',
+  crm: 'M -44 -36 L 44 -36 L 44 36 L -44 36 Z M -44 -14 L 44 -14 M -18 4 A 7 7 0 1 0 -32 4 A 7 7 0 1 0 -18 4 '
+     + 'M -36 28 Q -25 12 -14 28 M 2 2 L 32 2 M 2 18 L 24 18',
+};
+
+function revelable(g) {
+  const paths = [...g.querySelectorAll('path')];
+  const lens = paths.map(q => q.getTotalLength());
+  paths.forEach((q, i) => { q.setAttribute('stroke-dasharray', lens[i] + ' ' + lens[i]); q.setAttribute('stroke-linecap', 'round'); });
+  return { paths, lens };
+}
+function punta(g, d, it) {
+  // la punta de flecha: dos trazos a mano en la direccion del final del camino
+  const tmp = el('path', { d }); const L = tmp.getTotalLength();
+  const a = tmp.getPointAtLength(L), b = tmp.getPointAtLength(Math.max(0, L - 24)); tmp.remove();
+  const ux = a.x - b.x, uy = a.y - b.y, l = Math.hypot(ux, uy) || 1, dx = ux / l, dy = uy / l, px = -dy, py = dx;
+  const s = 34;
+  for (const sg of [1, -1]) g.appendChild(rc.line(a.x, a.y, a.x - s * dx + sg * s * .6 * px, a.y - s * dy + sg * s * .6 * py, opts(it, { roughness: .8 })));
+}
+function roughGroup(it) {
+  let g; const p = it.p, o = opts(it);
+  if (it.shape === 'ellipse') g = rc.ellipse(p[0], p[1], p[2], p[3], o);
+  else if (it.shape === 'line') g = rc.line(p[0], p[1], p[2], p[3], o);
+  else if (it.shape === 'path') g = rc.path(p, o);
+  else if (it.shape === 'rect') g = rc.rectangle(p[0], p[1], p[2], p[3], o);
+  svg.appendChild(g);
+  if (it.punta) punta(g, it.shape === 'line' ? `M ${p[0]} ${p[1]} L ${p[2]} ${p[3]}` : p, it);
+  return { node: g, ...revelable(g) };
+}
+function dibujo(it) {
+  const s = it.s || 1;
+  const g = el('g', { transform: `translate(${it.x} ${it.y}) scale(${s})` });
+  g.appendChild(rc.path(FORMAS[it.forma], opts(it, { strokeWidth: (it.width || 5) / s, roughness: it.rough ?? .9 })));
+  return { node: g, ...revelable(g) };
+}
+
+function fondo(W, H) {
+  const defs = el('defs', {});
+  const pat = el('pattern', { id: 'dots', width: 40, height: 40, patternUnits: 'userSpaceOnUse' }, defs);
+  el('circle', { cx: 2, cy: 2, r: 2, fill: '#efefef' }, pat);
+  const f = el('filter', { id: 'sh', x: '-20%', y: '-20%', width: '140%', height: '160%' }, defs);
+  el('feDropShadow', { dx: 0, dy: 5, stdDeviation: 7, 'flood-color': '#000', 'flood-opacity': .12 }, f);
+  el('rect', { x: -3000, y: -3000, width: W + 6000, height: H + 6000, fill: 'url(#dots)' });
+  return defs;
+}
+
+// la caja de un equipo, trazada a mano: se dibuja el borde, despues aparece el texto
+function boceto(it) {
+  const g = el('g', {});
+  const x = it.x - it.w / 2, y = it.y - it.h / 2;
+  el('rect', { x, y, width: it.w, height: it.h, rx: 18, fill: it.fill || '#ffffff' }, g);
+  const trazo = el('g', {}, g);
+  trazo.appendChild(rc.rectangle(x, y, it.w, it.h, opts({ color: '#1d1d1f', width: 4.5, seed: it.seed, rough: 1.3 })));
+  const textos = el('g', {}, g);
+  let sub = null;
+  if (it.barra) {
+    txt(textos, x + 70, it.y + 26, it.label, { 'text-anchor': 'start', class: 'hand', 'font-size': 84, 'font-weight': 700, fill: it.color });
+  } else {
+    const lx = it.num ? x + 150 : x + 50;
+    if (it.num) txt(textos, x + 90, y + 112, it.num, { class: 'hand', 'font-size': 84, 'font-weight': 700, fill: it.color });
+    const t = txt(textos, lx, y + 108, it.label, { 'text-anchor': 'start', class: 'hand', 'font-size': 76, 'font-weight': 700, fill: '#1d1d1f' });
+    const w = t.getComputedTextLength();
+    trazo.appendChild(rc.line(lx - 6, y + 128, lx + w + 10, y + 132, opts({ color: it.color, width: 7, seed: it.seed + 1, rough: 1 })));
+    sub = txt(textos, lx + 4, y + 180, it.sub || '', { 'text-anchor': 'start', class: 'hand', 'font-size': 52, 'font-weight': 600, fill: it.color });
+  }
+  return { node: g, textos, sub, ...revelable(trazo) };
+}
+
+function build() {
+  const defs = fondo(SPEC.W, SPEC.H);
+  for (const it of SPEC.items) {
+    let node, extra = {};
+    if (it.type === 'caja') {
+      node = el('g', {});
+      el('rect', { x: it.x - it.w / 2, y: it.y - it.h / 2, width: it.w, height: it.h, rx: it.rx ?? 34,
+                   fill: it.fill || '#fff', stroke: it.borde || '#1d1d1f', 'stroke-width': it.width || 5,
+                   filter: it.fill === '#f6f6f4' ? '' : 'url(#sh)' }, node);
+    } else if (it.type === 'boceto') {
+      const d = boceto(it); node = d.node; extra = d;
+    } else if (it.type === 'dibujo') {
+      const d = dibujo(it); node = d.node; extra = d;
+    } else if (it.type === 'tile' || it.type === 'tiled') {
+      node = el('g', {});
+      const r = it.r || 70, rw = it.rw || 1;
+      el('rect', { x: it.x - r * rw, y: it.y - r, width: r * 2 * rw, height: r * 2, rx: r * 0.4, fill: '#fff' }, node);
+      node.appendChild(rc.rectangle(it.x - r * rw, it.y - r, r * 2 * rw, r * 2, opts({ color: '#1d1d1f', width: 3, seed: (it.seed || 11) + 3, rough: 1 })));
+      if (it.logo) el('image', { href: it.logo, x: it.x - r * .66 * (rw > 1 ? rw * 1.2 : 1), y: it.y - r * .66,
+                                 width: r * 1.32 * (rw > 1 ? rw * 1.2 : 1), height: r * 1.32,
+                                 preserveAspectRatio: 'xMidYMid meet' }, node);
+      if (it.forma) { const s = r * 1.15 / 100; const gg = el('g', { transform: `translate(${it.x} ${it.y}) scale(${s})` }, node);
+                      gg.appendChild(rc.path(FORMAS[it.forma], opts({ color: '#1d1d1f', width: 4.5 / s, seed: it.seed || 5, rough: .8 }))); }
+      if (it.label) txt(node, it.x, it.y + r + 50, it.label, { class: 'hand', 'font-size': 50, 'font-weight': 700, fill: '#2b2b2e' });
+    } else if (it.type === 'postit') {
+      node = el('g', {});
+      const inner = el('g', { transform: `rotate(${it.rot || 0} ${it.x} ${it.y})` }, node);
+      el('rect', { x: it.x - it.w / 2, y: it.y - it.h / 2, width: it.w, height: it.h, rx: 6, fill: it.fill || '#ffe66d', filter: 'url(#sh)' }, inner);
+      el('rect', { x: it.x - it.w / 2, y: it.y - it.h / 2, width: it.w, height: 22, rx: 6, fill: '#000', opacity: .05 }, inner);
+      const n = it.lineas.length, lh = it.size * 1.0;
+      it.lineas.forEach((l, i) => txt(inner, it.x, it.y + (i - (n - 1) / 2) * lh + it.size * .32, l,
+        { class: 'hand', 'font-size': it.size, 'font-weight': 700, fill: '#3a3320' }));
+    } else if (it.type === 'chipb') {
+      node = el('g', {});
+      const h = (it.size || 48) * 1.7;
+      el('rect', { x: it.x - it.w / 2, y: it.y - h / 2, width: it.w, height: h, rx: h / 2, fill: it.fill || '#fff' }, node);
+      node.appendChild(rc.rectangle(it.x - it.w / 2, it.y - h / 2, it.w, h, opts({ color: it.color || '#1d1d1f', width: 3, seed: it.seed || 9, rough: 1.1 })));
+      txt(node, it.x, it.y + (it.size || 48) * .33, it.label, { class: 'hand', 'font-size': it.size || 48, 'font-weight': 700, fill: it.color || '#1d1d1f' });
+    } else if (it.type === 'text') {
+      node = el('g', {});
+      const t = txt(node, it.x, it.y, it.txt, { 'text-anchor': it.anchor || 'middle',
+        class: it.font === 'sans' ? 'lbl' : 'hand', 'font-size': it.size || 64,
+        'font-weight': it.peso || 700, fill: it.color || '#1d1d1f', 'letter-spacing': it.esp || 0 });
+      const bb = t.getBBox();
+      const cp = el('clipPath', { id: 'cp_' + it.id }, defs);
+      extra.clip = el('rect', { x: bb.x - 10, y: bb.y - 20, width: 0, height: bb.height + 40 }, cp);
+      extra.bw = bb.width + 20;
+      node.setAttribute('clip-path', `url(#cp_${it.id})`);
+    } else if (it.type === 'rough') {
+      const r = roughGroup(it); node = r.node; extra = r;
+    }
+    if (!['rough', 'dibujo', 'boceto'].includes(it.type)) {
+      const bb = node.getBBox(); extra.cx = bb.x + bb.width / 2; extra.cy = bb.y + bb.height / 2;
+    }
+    ITEMS.push({ it, node, ...extra });
+  }
+}
+
+// ---------- estado en el segundo t ----------
+function camara(t) {
+  const K = SPEC.camera;
+  let a = K[0], b = null;
+  for (let i = 0; i < K.length; i++) if (K[i].t <= t) { a = K[i]; b = K[i - 1] || K[i]; }
+  b = b || a;
+  const p = smooth((t - a.t) / (a.d || 0.9));
+  const ancho = k => Math.max(k.cw, k.ch * ASPECT) * (k.hol || 1.06);
+  const x = b.x + (a.x - b.x) * p, y = b.y + (a.y - b.y) * p, w = ancho(b) + (ancho(a) - ancho(b)) * p;
+  const h = w / ASPECT;
+  svg.setAttribute('viewBox', `${x - w / 2} ${y - h / 2} ${w} ${h}`);
+}
+function trazar(I, p) {
+  const tot = I.lens.reduce((s, l) => s + l, 0); let acc = 0;
+  I.paths.forEach((q, i) => {
+    const a = acc / tot, b = (acc + I.lens[i]) / tot; acc += I.lens[i];
+    q.setAttribute('stroke-dashoffset', I.lens[i] * (1 - clamp((p - a) / (b - a), 0, 1)));
+  });
+}
+
+function render(t) {
+  camara(t);
+  for (const I of ITEMS) {
+    const it = I.it;
+    const vis = t >= it.t && (it.out === undefined || t < it.out + 0.35);
+    I.node.style.display = vis ? '' : 'none';
+    if (!vis) continue;
+    const fo = it.out !== undefined ? 1 - smooth((t - it.out) / 0.35) : 1;
+    if (it.type === 'rough' || it.type === 'dibujo') {
+      trazar(I, smooth((t - it.t) / (it.dur || 0.6)));
+      I.node.style.opacity = fo;
+    } else if (it.type === 'boceto') {
+      // lo que ya estaba en el primer cuadro (t < 0) va entero
+      trazar(I, it.t < 0 ? 1 : smooth((t - it.t) / 0.8));
+      I.node.style.opacity = fo;
+      I.textos.style.opacity = it.t < 0 ? 1 : smooth((t - it.t - 0.25) / 0.35);
+      if (I.sub) I.sub.style.opacity = it.subT === undefined || it.subT < 0 ? 1 : smooth((t - it.subT) / 0.35);
+    } else if (it.type === 'text') {
+      const p = clamp((t - it.t) / (it.dur || Math.max(0.35, it.txt.length * 0.035)), 0, 1);
+      I.clip.setAttribute('width', I.bw * p);
+      I.node.style.opacity = fo;
+    } else {
+      const p = clamp((t - it.t) / 0.4, 0, 1);
+      const s = 0.82 + 0.18 * outBack(p);
+      I.node.setAttribute('transform', `translate(${I.cx} ${I.cy}) scale(${s}) translate(${-I.cx} ${-I.cy})`);
+      I.node.style.opacity = Math.min(smooth(p * 1.6), fo);
+    }
+  }
+}
+
+window.iniciar = async (spec) => {
+  SPEC = spec;
+  document.getElementById('top').style.height = spec.alto + 'px';
+  ASPECT = 1080 / spec.alto;
+  await Promise.all(['800 44px Inter', '700 30px Inter', '700 64px Caveat', '600 64px Caveat']
+    .map(f => document.fonts.load(f)));
+  await document.fonts.ready;
+  await Promise.all(SPEC.items.filter(i => i.logo).map(i => new Promise(r => {
+    const im = new Image(); im.onload = im.onerror = r; im.src = i.logo; })));
+  build(); render(0); return ITEMS.length;
+};
+window.render = render;
+</script>
+</body>
+</html>

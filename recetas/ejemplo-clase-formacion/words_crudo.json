@@ -1,0 +1,432 @@
+[
+ {
+  "text": "Bienvenido",
+  "start": 0.6,
+  "end": 1.15
+ },
+ {
+  "text": "a",
+  "start": 1.21,
+  "end": 1.355
+ },
+ {
+  "text": "la",
+  "start": 1.415,
+  "end": 1.605
+ },
+ {
+  "text": "primera",
+  "start": 1.665,
+  "end": 2.08
+ },
+ {
+  "text": "clase",
+  "start": 2.14,
+  "end": 2.465
+ },
+ {
+  "text": "del",
+  "start": 2.525,
+  "end": 2.76
+ },
+ {
+  "text": "curso.",
+  "start": 2.82,
+  "end": 3.19
+ },
+ {
+  "text": "En",
+  "start": 3.64,
+  "end": 3.83
+ },
+ {
+  "text": "esta",
+  "start": 3.89,
+  "end": 4.17
+ },
+ {
+  "text": "clase",
+  "start": 4.23,
+  "end": 4.555
+ },
+ {
+  "text": "vas",
+  "start": 4.615,
+  "end": 4.85
+ },
+ {
+  "text": "a...",
+  "start": 4.91,
+  "end": 5.19
+ },
+ {
+  "text": "perdón.",
+  "start": 5.64,
+  "end": 6.055
+ },
+ {
+  "text": "En",
+  "start": 6.505,
+  "end": 6.695
+ },
+ {
+  "text": "esta",
+  "start": 6.755,
+  "end": 7.035
+ },
+ {
+  "text": "clase",
+  "start": 7.095,
+  "end": 7.42
+ },
+ {
+  "text": "vas",
+  "start": 7.48,
+  "end": 7.715
+ },
+ {
+  "text": "a",
+  "start": 7.775,
+  "end": 7.92
+ },
+ {
+  "text": "ver",
+  "start": 7.98,
+  "end": 8.215
+ },
+ {
+  "text": "tres",
+  "start": 8.275,
+  "end": 8.555
+ },
+ {
+  "text": "cosas:",
+  "start": 8.615,
+  "end": 8.985
+ },
+ {
+  "text": "qué",
+  "start": 9.285,
+  "end": 9.52
+ },
+ {
+  "text": "es",
+  "start": 9.58,
+  "end": 9.77
+ },
+ {
+  "text": "un",
+  "start": 9.83,
+  "end": 10.02
+ },
+ {
+  "text": "proceso,",
+  "start": 10.08,
+  "end": 10.54
+ },
+ {
+  "text": "cómo",
+  "start": 10.84,
+  "end": 11.12
+ },
+ {
+  "text": "se",
+  "start": 11.18,
+  "end": 11.37
+ },
+ {
+  "text": "documenta",
+  "start": 11.43,
+  "end": 11.935
+ },
+ {
+  "text": "y",
+  "start": 11.995,
+  "end": 12.14
+ },
+ {
+  "text": "por",
+  "start": 12.2,
+  "end": 12.435
+ },
+ {
+  "text": "dónde",
+  "start": 12.495,
+  "end": 12.82
+ },
+ {
+  "text": "empezar.",
+  "start": 12.88,
+  "end": 13.34
+ },
+ {
+  "text": "Un",
+  "start": 13.79,
+  "end": 13.98
+ },
+ {
+  "text": "proceso",
+  "start": 14.04,
+  "end": 14.455
+ },
+ {
+  "text": "es",
+  "start": 14.515,
+  "end": 14.705
+ },
+ {
+  "text": "una",
+  "start": 14.765,
+  "end": 15.0
+ },
+ {
+  "text": "serie",
+  "start": 15.06,
+  "end": 15.385
+ },
+ {
+  "text": "de",
+  "start": 15.445,
+  "end": 15.635
+ },
+ {
+  "text": "pasos",
+  "start": 15.695,
+  "end": 16.02
+ },
+ {
+  "text": "que",
+  "start": 16.08,
+  "end": 16.315
+ },
+ {
+  "text": "se",
+  "start": 16.375,
+  "end": 16.565
+ },
+ {
+  "text": "repiten",
+  "start": 16.625,
+  "end": 17.04
+ },
+ {
+  "text": "siempre",
+  "start": 17.1,
+  "end": 17.515
+ },
+ {
+  "text": "igual.",
+  "start": 17.575,
+  "end": 17.945
+ },
+ {
+  "text": "Por",
+  "start": 18.395,
+  "end": 18.63
+ },
+ {
+  "text": "ejemplo:",
+  "start": 18.69,
+  "end": 19.15
+ },
+ {
+  "text": "llega",
+  "start": 19.45,
+  "end": 19.775
+ },
+ {
+  "text": "un",
+  "start": 19.835,
+  "end": 20.025
+ },
+ {
+  "text": "pedido,",
+  "start": 20.085,
+  "end": 20.5
+ },
+ {
+  "text": "se",
+  "start": 20.8,
+  "end": 20.99
+ },
+ {
+  "text": "prepara",
+  "start": 21.05,
+  "end": 21.465
+ },
+ {
+  "text": "y",
+  "start": 21.525,
+  "end": 21.67
+ },
+ {
+  "text": "se",
+  "start": 21.73,
+  "end": 21.92
+ },
+ {
+  "text": "envía.",
+  "start": 21.98,
+  "end": 22.35
+ },
+ {
+  "text": "Para",
+  "start": 22.8,
+  "end": 23.08
+ },
+ {
+  "text": "documentarlo",
+  "start": 23.14,
+  "end": 23.78
+ },
+ {
+  "text": "anotas",
+  "start": 23.84,
+  "end": 24.21
+ },
+ {
+  "text": "quién",
+  "start": 24.27,
+  "end": 24.595
+ },
+ {
+  "text": "lo",
+  "start": 24.655,
+  "end": 24.845
+ },
+ {
+  "text": "hace,",
+  "start": 24.905,
+  "end": 25.23
+ },
+ {
+  "text": "con",
+  "start": 25.53,
+  "end": 25.765
+ },
+ {
+  "text": "qué",
+  "start": 25.825,
+  "end": 26.06
+ },
+ {
+  "text": "herramienta",
+  "start": 26.12,
+  "end": 26.715
+ },
+ {
+  "text": "y",
+  "start": 26.775,
+  "end": 26.92
+ },
+ {
+  "text": "cuánto",
+  "start": 26.98,
+  "end": 27.35
+ },
+ {
+  "text": "tarda.",
+  "start": 27.41,
+  "end": 27.78
+ },
+ {
+  "text": "¿Y",
+  "start": 28.23,
+  "end": 28.42
+ },
+ {
+  "text": "por",
+  "start": 28.48,
+  "end": 28.715
+ },
+ {
+  "text": "dónde",
+  "start": 28.775,
+  "end": 29.1
+ },
+ {
+  "text": "empezar?",
+  "start": 29.16,
+  "end": 29.62
+ },
+ {
+  "text": "Por",
+  "start": 30.07,
+  "end": 30.305
+ },
+ {
+  "text": "el",
+  "start": 30.365,
+  "end": 30.555
+ },
+ {
+  "text": "proceso",
+  "start": 30.615,
+  "end": 31.03
+ },
+ {
+  "text": "que",
+  "start": 31.09,
+  "end": 31.325
+ },
+ {
+  "text": "más",
+  "start": 31.385,
+  "end": 31.62
+ },
+ {
+  "text": "se",
+  "start": 31.68,
+  "end": 31.87
+ },
+ {
+  "text": "repite",
+  "start": 31.93,
+  "end": 32.3
+ },
+ {
+  "text": "en",
+  "start": 32.36,
+  "end": 32.55
+ },
+ {
+  "text": "tu",
+  "start": 32.61,
+  "end": 32.8
+ },
+ {
+  "text": "semana.",
+  "start": 32.86,
+  "end": 33.275
+ },
+ {
+  "text": "Nos",
+  "start": 33.725,
+  "end": 33.96
+ },
+ {
+  "text": "vemos",
+  "start": 34.02,
+  "end": 34.345
+ },
+ {
+  "text": "en",
+  "start": 34.405,
+  "end": 34.595
+ },
+ {
+  "text": "la",
+  "start": 34.655,
+  "end": 34.845
+ },
+ {
+  "text": "próxima",
+  "start": 34.905,
+  "end": 35.32
+ },
+ {
+  "text": "clase.",
+  "start": 35.38,
+  "end": 35.75
+ }
+]
